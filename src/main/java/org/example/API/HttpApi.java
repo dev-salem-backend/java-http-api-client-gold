@@ -36,4 +36,8 @@ public class HttpApi {
         System.out.println("اعلى سعر اليو : " + goldResponse.highPrice());
         System.out.println("==============================");
     }
+
+    public void print(){
+        System.out.println("Salem");
+    }
 }
