@@ -10,5 +10,6 @@ public class Main {
     public static void main(String[] args) throws IOException, InterruptedException {
         HttpApi httpApi = new HttpApi();
         httpApi.sendRequest("https://www.goldapi.io/api/price/XAU/USD");
+        System.out.println("Yes");
     }
 }
