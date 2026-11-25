@@ -40,4 +40,10 @@ public class HttpApi {
     public void print(){
         System.out.println("Salem");
     }
+    public void printName(String name){
+        System.out.println("Your name is : " + name);
+    }
+    public void printAge(int age){
+        System.out.println("Your age is : " + age);
+    }
 }
