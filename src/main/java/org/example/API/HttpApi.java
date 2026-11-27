@@ -8,7 +8,6 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
-import java.util.concurrent.CompletableFuture;
 
 public class HttpApi {
     static final HttpClient client = HttpClient.newBuilder()
@@ -29,14 +28,11 @@ public class HttpApi {
         GoldResponse goldResponse = mapper.readValue(response.body() , GoldResponse.class);
 
         System.out.println("=============================");
-        System.out.println("المعدن : " + goldResponse.metal());
-        System.out.println("العملة : " + goldResponse.currency());
-        System.out.println("سعر الاونصة الحالي : " + goldResponse.price());
-        System.out.println("ادنى سعر اليوم : " + goldResponse.lowPrice());
-        System.out.println("اعلى سعر اليو : " + goldResponse.highPrice());
+        System.out.println("Metal : " + goldResponse.metal());
+        System.out.println("Currency : " + goldResponse.currency());
+        System.out.println("Current Price : " + goldResponse.price());
+        System.out.println("Daily Low Price : " + goldResponse.lowPrice());
+        System.out.println("Daily High Price : " + goldResponse.highPrice());
         System.out.println("==============================");
-    }
-    public void print(){
-        System.out.println("Salem AbdulSalam");
     }
 }
