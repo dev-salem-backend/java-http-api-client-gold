@@ -27,3 +27,18 @@ Current Price     : 2650.45
 Daily Low Price   : 2638.10
 Daily High Price  : 2655.80
 ==========================================
+```
+## Environment Variables
+
+This application reads the GoldAPI key from an environment variable rather than hardcoding secrets in the source code.
+
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `GOLD_API_KEY` | Yes | Your personal API key from GoldAPI (`goldapi.io`). |
+
+### Setting `GOLD_API_KEY`
+
+#### Windows (Command Prompt)
+```cmd
+set GOLD_API_KEY=your_api_key_here
+```
