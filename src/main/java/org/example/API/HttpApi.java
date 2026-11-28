@@ -10,20 +10,20 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class HttpApi {
-    static final HttpClient client = HttpClient.newBuilder()
+     final HttpClient client = HttpClient.newBuilder()
             .version(HttpClient.Version.HTTP_2)
             .followRedirects(HttpClient.Redirect.NORMAL)
             .connectTimeout(Duration.ofSeconds(15))
             .build();
     public void sendRequest(String url) throws IOException, InterruptedException {
-        HttpRequest Request = HttpRequest.newBuilder()
+        HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .header("Content-Type" , "Application/json")
-                .header("x-access-token" , "goldapi-9eb11b6f654ede981d37bfad3fdda853-io")
+                .header("x-access-token" , "Your Token Here")
                 .timeout(Duration.ofSeconds(15))
                 .GET()
                 .build();
-        HttpResponse<String> response = client.send(Request , HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = client.send(request , HttpResponse.BodyHandlers.ofString());
         ObjectMapper mapper = new ObjectMapper();
         GoldResponse goldResponse = mapper.readValue(response.body() , GoldResponse.class);
 
