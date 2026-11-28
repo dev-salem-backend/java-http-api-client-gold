@@ -1,11 +1,8 @@
 package org.example.API;
 
 public class ApiErrorHandler {
-    private final int statusCode;
-    public ApiErrorHandler(int statusCode) {
-        this.statusCode = statusCode;
-    }
-    public void errorHandler() {
+
+    public void errorHandler(int statusCode) {
         switch (statusCode) {
             case 200:{
                 System.out.println("success");
@@ -49,6 +46,10 @@ public class ApiErrorHandler {
             }
             case 503:{
                 System.out.println("Service Unavailable");
+                break;
+            }
+            default:{
+                System.out.println("Unknown Error");
             }
         }
     }

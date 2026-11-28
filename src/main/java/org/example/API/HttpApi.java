@@ -10,21 +10,33 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class HttpApi {
-     final HttpClient client = HttpClient.newBuilder()
-            .version(HttpClient.Version.HTTP_2)
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            .connectTimeout(Duration.ofSeconds(15))
-            .build();
-    public void sendRequest(String url) throws IOException, InterruptedException {
+     private final HttpClient client ;
+     private final ObjectMapper mapper;
+     private final ApiErrorHandler apiErrorHandler;
+
+     public HttpApi() {
+         this.client = HttpClient.newBuilder()
+                 .version(HttpClient.Version.HTTP_2)
+                 .followRedirects(HttpClient.Redirect.NORMAL)
+                 .connectTimeout(Duration.ofSeconds(15))
+                 .build();
+         mapper = new ObjectMapper();
+         this.apiErrorHandler = new ApiErrorHandler();
+     }
+    public void sendRequest(String url , String apiKey) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .header("Content-Type" , "Application/json")
-                .header("x-access-token" , "Your Token Here")
+                .header("x-access-token" , apiKey)
                 .timeout(Duration.ofSeconds(15))
                 .GET()
                 .build();
+
         HttpResponse<String> response = client.send(request , HttpResponse.BodyHandlers.ofString());
-        ObjectMapper mapper = new ObjectMapper();
+        apiErrorHandler.errorHandler(response.statusCode());
+        if (response.statusCode() != 200) {
+            return;
+        }
         GoldResponse goldResponse = mapper.readValue(response.body() , GoldResponse.class);
 
         System.out.println("=============================");
