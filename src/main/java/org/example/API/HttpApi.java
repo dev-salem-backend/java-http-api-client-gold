@@ -33,7 +33,7 @@ public class HttpApi {
                 .build();
 
         HttpResponse<String> response = client.send(request , HttpResponse.BodyHandlers.ofString());
-        apiErrorHandler.errorHandler(response.statusCode());
+        System.out.println(apiErrorHandler.errorHandler(response.statusCode()));
         if (response.statusCode() != 200) {
             return;
         }
