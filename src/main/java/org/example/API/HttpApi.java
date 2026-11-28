@@ -26,7 +26,7 @@ public class HttpApi {
     public void sendRequest(String url , String apiKey) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
-                .header("Content-Type" , "Application/json")
+                .header("Content-Type" , "application/json")
                 .header("x-access-token" , apiKey)
                 .timeout(Duration.ofSeconds(15))
                 .GET()
