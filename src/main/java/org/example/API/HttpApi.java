@@ -28,11 +28,11 @@ public class HttpApi {
         GoldResponse goldResponse = mapper.readValue(response.body() , GoldResponse.class);
 
         System.out.println("=============================");
-        System.out.println("Metal : " + goldResponse.metal());
-        System.out.println("Currency : " + goldResponse.currency());
-        System.out.println("Current Price : " + goldResponse.price());
-        System.out.println("Daily Low Price : " + goldResponse.lowPrice());
-        System.out.println("Daily High Price : " + goldResponse.highPrice());
+        System.out.println("Metal Is : " + goldResponse.metal());
+        System.out.println("Currency Is : " + goldResponse.currency());
+        System.out.println("Current Price Is : " + goldResponse.price());
+        System.out.println("Daily Low Price Is : " + goldResponse.lowPrice());
+        System.out.println("Daily High Price Is : " + goldResponse.highPrice());
         System.out.println("==============================");
     }
 }
